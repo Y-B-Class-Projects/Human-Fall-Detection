@@ -6,10 +6,6 @@ In this project, we developed a video analysis system that can detect events of 
 
 The system receives video as input, scans each frame of the video, and then creates 17 key-points for each individual, each of which corresponds to a position of that person's body parts in that frame. This is done using the [YOLOv7-POSE](https://github.com/WongKinYiu/yolov7/tree/pose "YOLOv7-POSE") model.
 
-For example
-
-![](https://github.com/bakshtb/Human-Fall-Detection/blob/master/Mydata/keypoints-example.png)
-
 You can learn more about YOLOv7-POSE by reading this [document](https://arxiv.org/ftp/arxiv/papers/2204/2204.06806.pdf "document").
 
 We initially created an LSTM-based neural network that learned from a database of photos of humans that were categorized as "falling" and "not falling."
@@ -21,7 +17,7 @@ After looking at the pictures, we found that some of them labeld as "falling" b
 Unfortunately, the model did not succeed in learning on the new data either.
 The amount of the data, which contains approximately 500 photos, is likely the key factor in the network learning failure, but this is the only data that is available on the Internet.
 
-The original image database can be found [here](https://github.com/bakshtb/Human-Fall-Detection/tree/master/fall_dataset/old "here"), while the new image database we made can be found [here](https://github.com/bakshtb/Human-Fall-Detection/tree/master/fall_dataset/images "here").
+The images were collected from the web and have been removed from this repository out of respect for copyright and privacy. For an openly licensed alternative, see [GMDCSA-24](https://zenodo.org/records/13354453) (CC BY 4.0).
 
 
 We considered creating a straightforward if-else-based model that would detect a fall in accordance with logical conditions regarding the relative location of the body parts after the LSTM-based network failed to learn from our image library.
@@ -40,20 +36,9 @@ For the video analysis we used Nvidia's Tesla K80 GPU, the system analyzes the v
 - Clone this repository into your drive
 - Download the [YOLOv7-POSE](https://github.com/WongKinYiu/yolov7/releases/download/v0.1/yolov7-w6-pose.pt "YOLOv7-POSE") model into `Human-Fall-Detection` directory.
 - Install all the requirements with `pip install -r requirements.txt`
-- `video.py`: Run fall detection on videos file
+- `video.py`: Run fall detection on the videos you put in `fall_dataset/videos`
 - `realtime.py`: Run real-time fall detection via webcam
 
-
-## Examples
-Examples of videos collected from the Internet and analyzed by our system are shown below.
-
-These videos demonstrate how the model successfully and accurately recognizes human falls.
-
-![](https://github.com/bakshtb/Human-Fall-Detection/blob/master/fall_dataset/results/video_1_keypoint.gif)
-![](https://github.com/bakshtb/Human-Fall-Detection/blob/master/fall_dataset/results/video_2_keypoint.gif)
-![](https://github.com/bakshtb/Human-Fall-Detection/blob/master/fall_dataset/results/video_4_keypoint.gif)
-![](https://github.com/bakshtb/Human-Fall-Detection/blob/master/fall_dataset/results/video_5_keypoint.gif)
-![](https://github.com/bakshtb/Human-Fall-Detection/blob/master/fall_dataset/results/video_6_keypoint.gif)
 
 ## Work in Progress
 - Currently implementing real-time fall detection logic
@@ -81,3 +66,8 @@ If not provided, default values defined in the code will be used.
 
 In order to alert human falls and save lives, the real-time system may be deployed and implemented in nursing homes, hospitals, and senior living facilities.
 
+## License
+
+This project is licensed under the [GNU General Public License v3.0](LICENSE).
+
+It includes code from [YOLOv7](https://github.com/WongKinYiu/yolov7/tree/pose) by Wong Kin-Yiu and contributors, mainly in `models`, `utils` and `cfg`, which is also licensed under GPL-3.0.
